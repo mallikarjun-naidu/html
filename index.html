@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vacation Holiday Booking</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    display:flex;
+   background-color: cornsilk;
+}
+
+
+/* Sidebar */
+
+.sidebar{
+    width:250px;
+    height:100vh;
+    background:#555;
+}
+
+
+.sidebar ul{
+    list-style:none;
+}
+
+
+.sidebar ul li{
+
+    padding:30px;
+    font-size:25px;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+
+}
+
+
+.sidebar ul li:hover{
+
+    background:white;
+    color:#333;
+
+}
+
+
+
+/* Content */
+
+.content{
+
+    flex:1;
+    padding:30px;
+
+}
+
+
+.page{
+
+    display:none;
+
+}
+
+
+.active{
+
+    display:block;
+
+}
+
+
+
+h1,h2{
+
+    color:#333;
+    margin-bottom:20px;
+
+}
+
+
+
+/* Home Image */
+
+.home-img{
+
+    width:100%;
+    max-height:500px;
+    object-fit:cover;
+    border-radius:10px;
+
+}
+
+
+
+/* Vacation Gallery */
+
+.vacation-container{
+
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+
+}
+
+
+
+.vacation-card{
+
+    width:300px;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 0 10px gray;
+
+}
+
+
+
+.vacation-card img{
+
+    width:100%;
+    height:220px;
+    object-fit:cover;
+
+}
+
+
+
+.vacation-card h3{
+
+    text-align:center;
+    padding:15px;
+
+}
+
+
+
+/* Login and Signup */
+
+input{
+
+    width:300px;
+    padding:12px;
+    margin:10px 0;
+    font-size:18px;
+
+}
+
+
+
+button{
+
+    padding:10px 30px;
+    font-size:18px;
+    background:green;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+
+}
+
+
+
+button:hover{
+
+    background:darkgreen;
+
+}
+
+
+#message{
+
+    margin-top:15px;
+    color:green;
+    font-size:18px;
+
+}
+
+
+
+/* Rooms */
+
+
+.room-container{
+
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+
+}
+
+
+
+.room{
+
+    width:300px;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 0 10px gray;
+    text-align:center;
+
+}
+
+
+
+.room img{
+
+    width:100%;
+    height:220px;
+    object-fit:cover;
+
+}
+
+
+
+.room h3{
+
+    margin:15px;
+
+}
+
+
+
+.room p{
+
+    color:green;
+    font-size:20px;
+    margin-bottom:15px;
+
+}
+#ramu{
+  background-color: beige;
+  padding:0px 0px 0px 50px ;
+    font-style: italic;
+    color: brown;
+    align-content: center;
+ 
+    
+}
+
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="sidebar">
+
+<ul>
+
+<li onclick="showPage('home')">HOME</li>
+
+<li onclick="showPage('login')">LOGIN</li>
+
+<li onclick="showPage('signup')">SIGN UP</li>
+
+<li onclick="showPage('rooms')">ROOMS</li>
+
+</ul>
+
+</div>
+
+
+
+
+<!-- Main Content -->
+
+
+<div class="content">
+
+
+
+<!-- HOME PAGE -->
+
+<div id="home" class="page active">
+
+
+<h1 id="ramu">Vacation Holiday Booking</h1>
+
+
+<img src="pics/pexels-quang-nguyen-vinh-222549-14024957.jpg" class="home-img">
+
+
+</div>
+
+
+
+
+
+<!-- LOGIN PAGE -->
+
+
+<div id="login" class="page">
+
+
+<h2>User Login</h2>
+
+
+<div id="loginBox">
+
+
+<input type="text" id="username" placeholder="Enter Username">
+
+<br>
+
+
+<input type="password" id="password" placeholder="Enter Password">
+
+<br>
+
+
+<button onclick="loginUser()">Login</button>
+
+
+<p id="message"></p>
+
+
+</div>
+
+
+
+
+
+<!-- Vacation Images After Login -->
+
+
+<div id="vacationGallery" style="display:none;">
+
+
+<h2>Welcome To Holiday Destinations</h2>
+
+
+<div class="vacation-container">
+
+
+
+<div class="vacation-card">
+
+<img src="pics/pexels-violeta-galeana-1848770666-33705115.jpg">
+
+<h3>Beach Vacation</h3>
+
+</div>
+
+
+
+<div class="vacation-card">
+
+<img src="pics/pexels-stefano-parisi-114409053-9921458.jpg">
+
+<h3>Mountain Holiday</h3>
+
+</div>
+
+
+
+
+<div class="vacation-card">
+
+<img src="pics/pexels-talha-can-854259528-19873063.jpg">
+
+<h3>Desert </h3>
+
+</div>
+
+
+
+
+<div class="vacation-card">
+
+<img src="pics/pexels-slimmars-13-197677686-12810374.jpg">
+
+<h3>Island Vacation</h3>
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- SIGN UP PAGE -->
+
+
+<div id="signup" class="page">
+
+
+<h2>Create Account</h2>
+
+
+<input type="text" placeholder="Full Name">
+
+<br>
+
+
+<input type="email" placeholder="Email">
+
+<br>
+
+
+<input type="text" placeholder="Username">
+
+<br>
+
+
+<input type="password" placeholder="Password">
+
+<br>
+
+
+<input type="password" placeholder="Confirm Password">
+
+<br>
+
+
+<button>Sign Up</button>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- ROOMS PAGE -->
+
+
+<div id="rooms" class="page">
+
+
+<h2>Available Rooms</h2>
+
+
+
+<div class="room-container">
+
+
+
+<div class="room">
+
+
+<img src="pics/pexels-svh-manali-1801124329-28347476.jpg">
+
+
+<h3>Deluxe Room</h3>
+
+
+<p>₹2500 / Night</p>
+
+
+<button><button onclick="bookRoom('Deluxe Room',2500)">Book Now</button></button>
+
+
+</div>
+
+
+
+
+
+<div class="room">
+
+
+<img src="pexels-reyd-valencia-2159301653-36708054.jpg">
+
+
+<h3>Luxury Room</h3>
+
+
+<p>₹5000 / Night</p>
+
+
+<button><button onclick="bookRoom('Luxury Room',5000)">Book Now</button></button>
+
+
+</div>
+
+
+
+
+
+
+<div class="room">
+
+
+<img src="pics/pexels-khezez-32334231.jpg">
+
+
+<h3>Suite Room</h3>
+
+
+<p>₹8500 / Night</p>
+
+
+<button>
+    <button onclick="bookRoom('Deluxe Room',2500)">Book Now</button>
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+<hr>
+
+<div id="bookingForm" style="display:none; margin-top:30px;">
+
+<h2>Room Booking</h2>
+
+<input type="text" id="custName" placeholder="Enter Name"><br>
+
+<input type="email" id="custEmail" placeholder="Enter Email"><br>
+
+<input type="tel" id="custPhone" placeholder="Enter Phone"><br>
+
+<label>Check In</label><br>
+<input type="date" id="checkin"><br>
+
+<label>Check Out</label><br>
+<input type="date" id="checkout"><br>
+
+<input type="number" id="guests" placeholder="Guests"><br>
+
+<h3>Room :
+<span id="selectedRoom"></span></h3>
+
+<h3>Price :
+₹<span id="selectedPrice"></span></h3>
+
+<button onclick="confirmBooking()">Confirm Booking</button>
+
+</div>
+
+<div id="bookingSuccess" style="display:none;">
+
+<h2 style="color:green;">
+Booking Successful
+</h2>
+
+<p id="bookingDetails"></p>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<script>
+
+
+// Page Navigation
+function showPage(page){
+
+    let pages = document.querySelectorAll(".page");
+
+    pages.forEach(function(p){
+        p.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    // Hide booking form
+    document.getElementById("bookingForm").style.display = "none";
+
+    // Hide booking success message
+    document.getElementById("bookingSuccess").style.display = "none";
+
+}
+
+
+
+// Login Function
+
+
+function loginUser(){
+
+
+let username=document.getElementById("username").value;
+
+let password=document.getElementById("password").value;
+
+
+
+if(username!="" && password!=""){
+
+
+document.getElementById("message").innerHTML =
+"Login Successful! Welcome " + username;
+
+
+
+document.getElementById("loginBox").style.display="none";
+
+
+document.getElementById("vacationGallery").style.display="block";
+
+
+}
+
+else{
+
+
+document.getElementById("message").innerHTML =
+"Please Enter Username and Password";
+
+
+}
+
+
+}
+let roomName="";
+let roomPrice=0;
+
+function bookRoom(name,price){
+
+roomName=name;
+roomPrice=price;
+
+document.getElementById("bookingForm").style.display="block";
+
+document.getElementById("bookingSuccess").style.display="none";
+
+document.getElementById("selectedRoom").innerHTML=name;
+
+document.getElementById("selectedPrice").innerHTML=price;
+
+}
+
+function confirmBooking(){
+
+let name=document.getElementById("custName").value;
+let email=document.getElementById("custEmail").value;
+let phone=document.getElementById("custPhone").value;
+let checkin=document.getElementById("checkin").value;
+let checkout=document.getElementById("checkout").value;
+let guests=document.getElementById("guests").value;
+
+if(name==""||email==""||phone==""||checkin==""||checkout==""||guests==""){
+
+alert("Please fill all details");
+
+return;
+
+}
+
+let checkIn=new Date(checkin);
+let checkOut=new Date(checkout);
+
+let days=(checkOut-checkIn)/(1000*60*60*24);
+
+if(days<=0){
+
+alert("Check Out must be greater than Check In");
+
+return;
+
+}
+
+let total=days*roomPrice;
+
+document.getElementById("bookingForm").style.display="none";
+
+document.getElementById("bookingSuccess").style.display="block";
+
+document.getElementById("bookingDetails").innerHTML=
+
+"<b>Name :</b> "+name+"<br><br>"+
+
+"<b>Email :</b> "+email+"<br><br>"+
+
+"<b>Phone :</b> "+phone+"<br><br>"+
+
+"<b>Room :</b> "+roomName+"<br><br>"+
+
+"<b>Guests :</b> "+guests+"<br><br>"+
+
+"<b>Check In :</b> "+checkin+"<br><br>"+
+
+"<b>Check Out :</b> "+checkout+"<br><br>"+
+
+"<b>Total Nights :</b> "+days+"<br><br>"+
+
+"<b>Total Amount :</b> ₹"+total+"<br><br>"+
+
+"<h2 style='color:green;'>Your Room Has Been Booked Successfully.</h2>";
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
