@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Royal Coffee House</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#fff8f0;
+}
+
+
+input[type="radio"]{
+    display:none;
+}
+
+
+/* Navigation */
+
+nav{
+
+height:70px;
+background:#3e2723;
+display:flex;
+justify-content:flex-end;
+align-items:center;
+gap:25px;
+padding:20px;
+
+}
+
+
+nav label{
+
+color:white;
+font-weight:bold;
+cursor:pointer;
+
+}
+
+
+nav label:hover{
+
+color:#ffcc80;
+
+}
+
+
+
+/* Page Control */
+
+
+.page{
+display:none;
+min-height:calc(100vh - 140px);
+overflow:auto;
+}
+
+
+
+
+#home:checked ~ .home,
+#login:checked ~ .login,
+#signup:checked ~ .signup,
+#menu:checked ~ .menu,
+#booking:checked ~ .booking,
+#about:checked ~ .about,
+#contact:checked ~ .contact{
+
+display:block;
+
+}
+
+
+
+
+/* Home */
+
+
+.home{
+
+background:
+linear-gradient(
+rgba(0,0,0,.5),
+rgba(0,0,0,.5)
+),
+url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085");
+
+background-size:cover;
+
+background-position:center;
+
+color:white;
+
+text-align:center;
+
+padding-top:180px;
+
+}
+
+
+.home h1{
+
+font-size:60px;
+
+}
+
+
+.home p{
+
+font-size:25px;
+
+margin:25px;
+
+}
+
+
+
+
+/* Forms */
+
+
+.form-box{
+
+width:400px;
+
+background:white;
+
+margin:70px auto;
+
+padding:30px;
+
+border-radius:15px;
+
+box-shadow:0 5px 15px gray;
+
+}
+
+
+.form-box h2{
+
+text-align:center;
+
+color:#5d4037;
+
+margin-bottom:20px;
+
+}
+
+
+.form-box input{
+
+width:100%;
+
+padding:12px;
+
+margin:10px 0;
+
+}
+
+
+.form-box button{
+
+width:100%;
+
+padding:12px;
+
+background:#5d4037;
+
+color:white;
+
+border:none;
+
+cursor:pointer;
+
+}
+
+
+
+
+/* Menu */
+
+
+.title{
+
+text-align:center;
+
+font-size:35px;
+
+color:#5d4037;
+
+margin:30px;
+
+}
+
+
+
+.cards{
+
+display:flex;
+
+gap:25px;
+
+overflow-x:auto;
+
+padding:20px;
+
+scroll-behavior:smooth;
+
+}
+
+
+
+.cards::-webkit-scrollbar{
+
+height:10px;
+
+}
+
+
+.cards::-webkit-scrollbar-thumb{
+
+background:#6d4c41;
+
+border-radius:20px;
+
+}
+
+
+.cards::-webkit-scrollbar-track{
+
+background:#ddd;
+
+}
+
+
+
+.card{
+
+min-width:260px;
+
+background:white;
+
+border-radius:15px;
+
+overflow:hidden;
+
+box-shadow:0 5px 15px gray;
+
+transition:.3s;
+
+}
+
+
+.card:hover{
+
+transform:translateY(-10px);
+
+}
+
+
+
+.card img{
+
+width:100%;
+
+height:180px;
+
+object-fit:cover;
+
+}
+
+
+
+.card div{
+
+padding:15px;
+
+}
+
+
+
+.price{
+
+color:#d2691e;
+
+font-size:22px;
+
+font-weight:bold;
+
+}
+
+
+
+/* Booking */
+
+
+.booking{
+
+width:500px;
+
+margin:40px auto;
+
+background:white;
+
+padding:30px;
+
+border-radius:15px;
+
+box-shadow:0 5px 15px gray;
+
+}
+
+
+.booking input,
+.booking select,
+.booking textarea{
+
+width:100%;
+
+padding:12px;
+
+margin:10px 0;
+
+}
+
+
+.booking button{
+
+width:100%;
+
+padding:12px;
+
+background:green;
+
+color:white;
+
+border:none;
+
+}
+
+
+
+
+
+/* About */
+
+
+.about{
+
+text-align:center;
+
+padding:100px;
+
+font-size:20px;
+
+line-height:30px;
+
+}
+
+
+
+
+
+/* Contact */
+
+
+.contact{
+
+height:100%;
+
+/* background:#3e2328; */
+
+/* color:white; */
+
+text-align:center;
+
+padding:120px;
+
+font-size:20px;
+
+}
+/* Footer */
+
+footer{
+
+height:70px;
+background:#3e2723;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:18px;
+font-weight:bold;
+text-align:center;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+
+<!-- RADIO BUTTONS -->
+
+
+<input type="radio" name="page" id="home" checked>
+
+<input type="radio" name="page" id="login">
+
+<input type="radio" name="page" id="signup">
+
+<input type="radio" name="page" id="menu">
+
+<input type="radio" name="page" id="booking">
+
+<input type="radio" name="page" id="about">
+
+<input type="radio" name="page" id="contact">
+
+
+
+
+<!-- NAVIGATION -->
+
+
+<nav>
+
+<label for="home">Home</label>
+
+<label for="login">Login</label>
+
+<label for="signup">Sign Up</label>
+
+<label for="menu">Menu</label>
+
+<label for="booking">Book Now</label>
+
+<label for="about">About</label>
+
+<label for="contact">Contact</label>
+
+</nav>
+
+
+
+
+<!-- HOME -->
+
+
+<div class="page home">
+
+<h1>
+Coffee Never Gets Old
+</h1>
+
+
+<p>
+Java may run machines, but coffee runs hearts.
+</p>
+
+
+</div>
+
+
+
+
+
+
+<!-- LOGIN -->
+
+
+<div class="page login">
+
+
+<div class="form-box">
+
+<h2>Login</h2>
+
+
+<input type="text" placeholder="Username">
+
+
+<input type="password" placeholder="Password">
+
+
+<label for="booking">
+
+<button>
+Login
+</button>
+
+</label>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- SIGNUP -->
+
+
+<div class="page signup">
+
+
+<div class="form-box">
+
+
+<h2>Create Account</h2>
+
+
+<input type="text" placeholder="Username">
+
+
+<input type="email" placeholder="Email">
+
+
+<input type="password" placeholder="Password">
+
+
+<button>
+Sign Up
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- MENU -->
+
+
+<div class="page menu">
+
+
+<h2 class="title">
+Coffee Menu
+</h2>
+
+
+
+<div class="cards">
+
+
+
+<div class="card">
+
+<img src="coffee/pexels-muhammed-shasal-a-v-469318555-38201891.jpg">
+
+<div>
+
+<h3>South Indian Filter Coffee </h3>
+
+<p class="price">₹20</p>
+
+</div>
+
+</div>
+
+
+
+
+<div class="card">
+
+<img src="coffee/pexels-abhinav-singh-17121852-29650995.jpg">
+
+<div>
+
+<h3>masala Tea</h3>
+
+<p class="price">₹150</p>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<img src="coffee/pexels-pushkar-kumar-32881714-34541593.jpg">
+
+<div>
+
+<h3>Cold coffee</h3>
+
+<p class="price">₹120</p>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<img src="coffee/pexels-erica-8700714.jpg">
+
+<div>
+
+<h3>Black coffee</h3>
+
+<p class="price">₹180</p>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<img src="coffee/pexels-magda-ehlers-pexels-31139336.jpg">
+
+<div>
+
+<h3>Cappuccino</h3>
+
+<p class="price">₹220</p>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<img src="coffee/pexels-mohamed-shaalan-1849972992-28625189.jpg">
+
+<div>
+
+<h3>Americano</h3>
+
+<p class="price">₹130</p>
+
+</div>
+
+</div>
+
+
+
+
+<div class="card">
+
+<img src="coffee/pexels-busrasahjn-13721814.jpg">
+
+<div>
+
+<h3>Chocolate Coffee</h3>
+
+<p class="price">₹250</p>
+
+</div>
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- BOOKING -->
+
+
+<div class="page booking">
+
+
+<h2 class="title">
+Coffee Booking
+</h2>
+
+
+<input type="text" placeholder="Name">
+
+
+<input type="email" placeholder="Email">
+
+
+<select>
+
+<option>Select Coffee</option>
+
+<option>Cappuccino</option>
+
+<option>Latte</option>
+
+<option>Espresso</option>
+
+<option>Mocha</option>
+
+</select>
+
+
+
+<input type="date">
+
+
+<textarea placeholder="Address"></textarea>
+
+
+<button>
+Confirm Order
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- ABOUT -->
+
+
+<div class="page about">
+
+
+<h1>
+about coffee
+</h1>
+
+
+<p>
+
+Coffee Never get old..! Coffee House serves fresh coffee prepared with
+premium beans. We create a relaxing place where people
+can enjoy quality coffee and memorable moments.
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- CONTACT -->
+
+
+<div class="page contact">
+
+
+<h1>
+Contact Us
+</h1>
+
+
+<p>
+Email: java@gmail.com
+</p>
+
+
+<p>
+Phone: +91 9876543210
+</p>
+
+
+<p>
+Location: madanapalle
+</p>
+
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+Error 404: Energy not found. Solution: Order coffee from us.
+</p>
+
+</footer>
+
+</body>
+
+</html>
